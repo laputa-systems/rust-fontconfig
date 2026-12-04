@@ -1,7 +1,16 @@
 Prefix: RFC
-Next: 4
+Next: 5
 
 # Open work
+### RFC-4 · P2 · Wire the orphaned registry test module into the build
+
+- **Area:** tests
+- **Where:** src/registry_test.rs; src/registry.rs
+- **Problem:** src/registry_test.rs has no mod declaration anywhere in the crate since its creation in 8fda8e7, so its scan-config tests and the Linux-only spawn-gating test never compile or run. None of its test names appear in cargo test -- --list output.
+- **Recommendation:** Include the module from src/registry.rs with a #[path] declaration mirroring src/config.rs, repair any bitrot in the never-compiled file, and verify the tests run and pass.
+- **Fix with:** test-audit
+- **Effort:** S
+
 ### RFC-1 · P3 · Stabilize registry memo assertion during background builds
 
 - **Area:** tests
@@ -28,4 +37,3 @@ Next: 4
 - **Recommendation:** Declare test phony and verify the target still runs when that filename exists.
 - **Fix with:** test-audit
 - **Effort:** S
-

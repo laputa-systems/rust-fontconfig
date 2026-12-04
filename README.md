@@ -50,6 +50,7 @@ accurate family names, weights, Unicode coverage and
 | `cache` | | Persist the parsed cache to disk (serde + bincode + dirs). |
 | `async-registry` | | `FcFontRegistry` for incremental/background font discovery. Implies `parsing`. |
 | `ffi` | | C API bindings. Implies `parsing` + `async-registry`. |
+| `single-thread-unsafe-locks` | | UNSOUND lock bypass for known single-threaded builds only; see the warning in `Cargo.toml`. |
 
 > **WASM:** `wasm32-*` targets build out of the box - `mmapio` and `rayon` are
 > excluded automatically via `cfg`. Build with `--features parsing`.
