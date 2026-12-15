@@ -15,8 +15,8 @@ Next: 5
 
 - **Area:** tests
 - **Where:** tests/registry_completion.rs:135; src/lib.rs:1517
-- **Problem:** Under cpu-guard --cores 4 the existing waiting_for_fonts_resolves_no_chain full-suite test failed 1 of 5 times at base cf9f073 and 0 of 5 times in the current tree; it observed one memo entry instead of two. An unproven hypothesis is that a background font insertion clears the memo between resolutions.
-- **Recommendation:** Determine the interleaving and make the test or registry synchronization deterministic without weakening the behavior contract.
+- **Problem:** Under cpu-guard --cores 4 the existing waiting_for_fonts_resolves_no_chain full-suite test failed 1 of 5 times at base cf9f073 and 0 of 5 times in the current tree; it observed one memo entry instead of two. Upstream has since proven the hypothesis in fschutt/rust-fontconfig#32 (commit cfb9eac): the test queues its font job by hand, so wait_for_fonts does not cover it, and a background font insertion clears the chain cache between the two resolutions. The fork still lacks that fix, so the race remains here.
+- **Recommendation:** Port the upstream fix: call wait_for_scout after the first no-chain assertion and before request_fonts, without weakening the behavior contract. Then determine the interleaving is gone by repeating the suite until stable.
 - **Fix with:** root-cause
 - **Effort:** M
 
@@ -32,7 +32,7 @@ Next: 5
 ### RFC-3 · P3 · Declare the test target phony
 
 - **Area:** tests
-- **Where:** Makefile:36; Makefile:84
+- **Where:** Makefile:37; Makefile:92
 - **Problem:** A file named test in the working directory makes make test report it up to date and skip the suite. Reproduced using the repository Makefile in a scratch directory containing such a file.
 - **Recommendation:** Declare test phony and verify the target still runs when that filename exists.
 - **Fix with:** test-audit
