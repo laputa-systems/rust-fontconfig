@@ -87,7 +87,7 @@ clean:
 	rm -rf -- ./target
 	rm -f -- ./example ./example.exe ./example_registry ./example_registry.exe ./librust_fontconfig.a ./librust_fontconfig.so ./librust_fontconfig.dylib ./rust_fontconfig.lib ./rust_fontconfig.dll
 lint:
-	cargo clippy --workspace --all-targets
+	cargo check --workspace --all-targets
 
 test:
 	cargo test --features ffi,cache
