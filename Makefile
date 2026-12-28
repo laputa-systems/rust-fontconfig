@@ -36,6 +36,10 @@ endif
 
 .PHONY: all clean lint linux mac win
 
+# Builds use Forge when it is on PATH (the buildlib forge tool installs it),
+# and plain cargo otherwise.
+CARGO ?= $(if $(shell command -v forge 2>/dev/null),forge,cargo)
+
 linux: $(LIB_PREFIX)$(LIB_NAME)$(STATIC_EXT) $(LIB_PREFIX)$(LIB_NAME)$(DYNAMIC_EXT) example example_registry
 
 mac: $(LIB_PREFIX)$(LIB_NAME)$(STATIC_EXT) $(LIB_PREFIX)$(LIB_NAME)$(DYNAMIC_EXT) example example_registry
@@ -87,7 +91,7 @@ clean:
 	rm -rf -- ./target
 	rm -f -- ./example ./example.exe ./example_registry ./example_registry.exe ./librust_fontconfig.a ./librust_fontconfig.so ./librust_fontconfig.dylib ./rust_fontconfig.lib ./rust_fontconfig.dll
 lint:
-	cargo check --workspace --all-targets
+	$(CARGO) check --workspace --all-targets
 
 test:
-	cargo test --features ffi,cache
+	$(CARGO) test --features ffi,cache
