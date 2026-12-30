@@ -1,0 +1,17 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/rust-fontconfig",
+    "id": "RFC-2"
+  },
+  "title": "Measure representative font candidate selection",
+  "priority": "P3",
+  "state": "open",
+  "problem": "There is no benchmark for the fork candidate-selection journey, including repeated font table reads, latency, CPU cost, or memory as chain and text sizes grow. No performance regression verdict is possible. Where: src/fallback.rs:234; src/lib.rs:1608.",
+  "recommendation": "Build a representative candidate-selection workload with a correctness oracle and measure CPU and memory across realistic chain and text sizes before setting budgets.",
+  "scope": [
+    "src/fallback.rs",
+    "src/lib.rs"
+  ]
+}
