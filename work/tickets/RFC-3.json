@@ -1,0 +1,16 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/rust-fontconfig",
+    "id": "RFC-3"
+  },
+  "title": "Declare the test target phony",
+  "priority": "P3",
+  "state": "open",
+  "problem": "A file named test in the working directory makes make test report it up to date and skip the suite. Reproduced using the repository Makefile in a scratch directory containing such a file. Where: Makefile:37; Makefile:92.",
+  "recommendation": "Declare test phony and verify the target still runs when that filename exists.",
+  "scope": [
+    "Makefile"
+  ]
+}

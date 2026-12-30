@@ -1,0 +1,17 @@
+{
+  "kind": "ticket",
+  "version": 2,
+  "ref": {
+    "repo": "laputa-systems/rust-fontconfig",
+    "id": "RFC-4"
+  },
+  "title": "Wire the orphaned registry test module into the build",
+  "priority": "P2",
+  "state": "open",
+  "problem": "src/registry_test.rs has no mod declaration anywhere in the crate since its creation in 8fda8e7, so its scan-config tests and the Linux-only spawn-gating test never compile or run. None of its test names appear in cargo test -- --list output.",
+  "recommendation": "Include the module from src/registry.rs with a #[path] declaration mirroring src/config.rs, repair any bitrot in the never-compiled file, and verify the tests run and pass.",
+  "scope": [
+    "src/registry_test.rs",
+    "src/registry.rs"
+  ]
+}
